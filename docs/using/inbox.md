@@ -55,9 +55,19 @@ on. You pick the **outcome**: a reference note, an entry in a literature note, a
 citing its reference, discard, or later. Claude writes what that needs, with your quotes word
 for word (the item is not closed while one is missing or changed) and your own lines rephrased
 only as you accept in the chat, and closes the item, which moves under `## Processed` with its
-date and what it became (`→ R15`); its reading note is removed, what it held being in the tree.
-*Later* leaves the item in the inbox with its brief (shown at a tap on **briefed**), its reading
-note and its read mark.
+date and what it became (`→ R15`); its reading note moves, as you left it, to `Reading
+notes/Processed/`. *Later* leaves the item in the inbox with its brief (shown at a tap on
+**briefed**), its reading note and its read mark.
+
+## Quotes you leave out
+
+If you decide in the discussion that a quote of yours does not belong in the tree, Claude cannot
+close the item, since a quote is missing from the note. The close it tried then waits for you:
+the item's page sign gets a dot, and its reading note shows the close (`→ R15`) above your
+text, with the quotes the note does not hold. **Close it** there closes the item as Claude
+would have, and the reading note, those quotes still in it, moves to `Reading notes/Processed/`.
+You never need to delete quotes from your reading to get past the check. If the close names a
+note that is no longer in the tree, the reading note says so: ask Claude to close it again.
 
 ## Discarding an item
 
