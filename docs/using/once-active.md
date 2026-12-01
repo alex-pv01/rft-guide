@@ -36,7 +36,7 @@
     | `rft_map` | the project map: each concept with its state (from its digest) and the experiments in progress; or one concept, with its digest and its notes one per line with their summaries. Claude reads it before opening note files |
     | `rft_set_summary` | sets the one-line `summary:` of one or more notes (Claude writes one for every note, and updates it when a result arrives) |
     | `rft_set_digest` | writes a concept's digest in the vault's `map/` folder: state, key results, dead ends, open questions; the map says when it is out of date |
-    | `rft_artifact` | what a concept's artifact is written from, in at most 12,000 characters: the page whole while it is a third of that or less, else its outline (its headings with their sizes), each result that is new or changed since the page was written in full (every one before there is a page) and the others by id, the experiments without one, its sub-concepts, and how to write the page; `notes` gives the named results in full, `section` one part of the page as it is written (for an edit's `old_str`); results that do not fit are named, to ask for with `notes`. Every other tool answers in at most 8,000 characters (`hooks/lib/fit.ts`): a long list has its lines cut short, then its end, and a cut answer says what was left out and how to ask for it |
+    | `rft_artifact` | what a concept's artifact is written from: the page as it is, each result that is new or changed since the page was written in full (every one before there is a page) and the others by id, the experiments without one, its sub-concepts, and how to write the page; `notes` gives the named results in full, `section` one part of the page as it is written (for an edit's `old_str`) |
     | `rft_set_artifact` | writes a concept's artifact in `vault/artifacts/`, whole (`html`) or with `edits` (old → new, all or none), stamped with the results it was written from; names the results left off the page, links to no note, superseded results cited alone, and files the view would block |
     | `rft_manuscript` | snippets and documents: each snippet with its state (stub, written, review), the notes it rests on and the documents and files using it; each document's copies with theirs (to review, adapted, lost); the verified notes still to write. One snippet with the numbers, figures and tables its notes saved, as the macros that give them; one document's outline, its values the tree changed and the traces of the tree in its files |
     | `rft_set_snippet` | a new snippet, a building block resting on verified notes: a stub (its outline, for you to write) while snippets are locked; once you unlock one, its text or edits. Its macros are checked against what the notebooks saved, and it is stamped with its notes |
@@ -71,6 +71,14 @@
     | `rft_jobs` | the queue in a few lines: the GPUs, the jobs running and waiting (with why each waits), the last ones that ended, the results still to record; one job with its run record (the code it ran, its outputs, the end of its traceback) and the end of its output |
     | `rft_inbox` | the inbox, links saved to read later: lists the items, saves one (a link already in the inbox, processed or a reference's Source is reported, not added), saves its impression and its brief of an item you asked to process, gives an item's reading note (your part only once you marked the item as read), and closes it with the outcome you picked (the note it became, or why it was discarded; your quotes word for word in the note); it never sets a reading priority or the read mark |
     | `rft_job` | changes the queue when you ask: moves one waiting job to the top, the end, or before another (answering the new order in one line), cancels one, retries one that ended, pauses or resumes the queue |
+
+    The tools answer whole: nothing is cut. A session can be given a limit on what one answer
+    holds, in characters, through its environment (`RFT_ANSWER_CHARS=8000 claude`; at least
+    2,000). A long list then has its lines cut short, then its end, and a cut answer says what
+    was left out and how to ask for it; `rft_artifact` has half as much again, gives a long page
+    as its outline (its headings with their sizes) and names the results that do not fit, to ask
+    for with `notes`. A [reading note](inbox.md) longer than the limit comes in parts, each
+    naming the call that gives the next, so that none of it is lost.
 
 - **The outline pane** opens as a sidebar at session start in the terminal and VS Code where the
   surface docks panes (turn this off with the `autoOpen` option), and with `/rft list`: an indented, coloured outline of the tree, the same on
