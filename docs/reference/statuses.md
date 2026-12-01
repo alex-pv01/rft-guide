@@ -16,4 +16,7 @@
   a reason (the session asks you first, as the note is locked), and so can you (**Back to
   review**). Verify it again, or give it another status.
 
+You set any status but these two from the menu in the note's line, in the drawer; a verified note
+asks first, as a new status ends its verification.
+
 The tree draws a verified note with a ring, dashed in review; the kanban has a column for each.

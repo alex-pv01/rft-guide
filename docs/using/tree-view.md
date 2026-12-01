@@ -38,8 +38,16 @@
   to open it at full size. A remote image (`https://…`) shows as a link: the page loads nothing
   from elsewhere. `rft_validate` leaves embedded images alone. `/rft-view` shows each image as
   a placeholder.
+- **The status**, in the line under the note's path, is a menu: pick another to set it (idea,
+  planned, running, done, dropped, discussed, moved). The session that ran `/rft` sets it with
+  `rft_set_status`'s code, at no model turn: the frontmatter, the status tag, the **Status** line,
+  the tree's colours, and `started:` / `finished:` in a vault that uses dates. A locked note's
+  status changes too, as no text is added. A verified note asks first, since a new status ends its
+  verification: pick it again within five seconds, and the note loses its stamp, is unlocked, and
+  says so in its **History**. Verified itself is **Verify**'s. With no chat connected the menu is
+  greyed out and says why.
 - **Edit** (the pencil in the drawer) changes the note's text: the markdown below the
-  frontmatter (status, parent and tags stay with Claude's tools). **Save** or Ctrl/Cmd+S writes the file, **Cancel**
+  frontmatter (parent and tags stay with Claude's tools, the status with its menu). **Save** or Ctrl/Cmd+S writes the file, **Cancel**
   or Esc drops the changes. A note that changed meanwhile (Claude, another editor) is never
   overwritten silently: you choose **Overwrite** or **Reload**. Leaving a note with unsaved
   changes asks first.
