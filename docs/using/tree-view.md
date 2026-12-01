@@ -22,6 +22,27 @@
   then centres on the root; panning or zooming by hand makes it fit again.
   Labels show more of the title the closer you zoom.
 - The title is the project's name, or the root note's concept when it declares one.
+- **Several notes open.** A click on a node, a kanban card or a link in a note opens it in the
+  drawer's current tab; **Ctrl**+click (⌘ on a Mac) or the middle button opens it in a new tab,
+  and **Alt**+click on the other side of a split drawer. The tabs sit along the drawer's top once
+  there are two: click one to show it, **×** or a middle click to close it. With two sides, the one
+  you work in has the drawer's tools and shows its note in full; the other shows its note to
+  read, and its links open there (Alt+click: in front). A click in it brings it to the front, the
+  note that was there taking its place. Drag a tab out of its side, or Alt+click it, to move it to
+  the other; a side left with none goes. The drawer's left edge sets the width of both sides;
+  **Full width** (four outward corners) gives them the whole page, the tree hidden, and back. The
+  tabs and the split are kept when the page is reloaded; the drawer's ✕ shuts both and keeps the
+  tabs, for the next note opened. A tab follows its note when its type (and id) changes, and says
+  so when the note is gone from the tree. A concept's artifact opens in a tab too.
+
+    ![Two notes side by side in the drawer, D02 in front with its tabs, T01 to read](../images/split.png)
+
+- **New window** (a box with an arrow) opens the note in a window of its own: the drawer alone,
+  over the whole window, with its own tabs, editing as the page does and following the vault. Put
+  it on another screen beside the tree.
+- On a phone one note fills the screen. Once two are open, the drawer's **Open notes** button
+  counts them; tap it for the list, tap a note to show it or **×** to close it. Back closes the
+  list, as it closes the note.
 - Click a node to read its note in a side drawer; links in the note jump to their node. The
   arrow keys walk the tree from the note shown: ↑ to its parent, ↓ to a child (the one shown
   last, else the first; a folded note unfolds), ← → round its siblings (past the last, the first

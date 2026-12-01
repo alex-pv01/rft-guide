@@ -28,6 +28,9 @@ WIDTH, HEIGHT = 1200, 900
 
 # clicks as a person makes them
 CLICK_NODE = "(id => [...document.querySelectorAll('#canvas g.node')].find(g => g.__data__.data.id === id).dispatchEvent(new MouseEvent('click', {bubbles: true})))"
+# with a key held: a new tab (ctrlKey) or the other side of the drawer (altKey)
+CLICK_NODE_WITH = ("((id, key) => [...document.querySelectorAll('#canvas g.node')].find(g => g.__data__.data.id === id)"
+                   ".dispatchEvent(new MouseEvent('click', {bubbles: true, [key]: true})))")
 TICK_TAG = "(tag => [...document.querySelectorAll('#filters label')].find(l => l.textContent.trim().startsWith(tag + ' ')).querySelector('input').click())"
 
 SHOTS = [
@@ -36,6 +39,10 @@ SHOTS = [
     # the note opens over the right of the window: the tree is dragged left, into what is left of it
     ("note", [CLICK_NODE + "('E05')"], "!document.getElementById('drawer').hidden && document.querySelector('#note h1, #note h2, #note p')",
      [("drag", 300, 150, 60, 150)]),
+    # two notes side by side: D02 in front with two tabs, T01 on the other side to read
+    ("split", [CLICK_NODE + "('D02')", CLICK_NODE_WITH + "('E07', 'ctrlKey')", "document.querySelector('#drawer-tabs .tab').click()",
+               CLICK_NODE_WITH + "('T01', 'altKey')"],
+     "!document.getElementById('side').hidden && document.querySelector('#side-note h1') && document.querySelector('#note h1')"),
     ("filters", ["document.getElementById('filters-toggle').click()", TICK_TAG + "('augmentation')"],
      "!document.getElementById('filters').hidden && !document.getElementById('filter-status').hidden"),
     ("regions", ["document.getElementById('cmode').click()"], "/regions/.test(document.getElementById('cmode').title.split('(')[0])"),
