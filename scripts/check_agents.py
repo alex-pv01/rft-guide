@@ -38,6 +38,8 @@ class AgentsPage(unittest.TestCase):
         self.assertEqual((d["qwen"]["where"], d["deepseek"]["where"]), ("runs on this machine", "sends text to api.deepseek.com"))
         self.assertEqual([n for n, a in d.items() if "process" in a["tasks"]], ["claude", "other"])
         self.assertEqual(s.agents["other"].limits, {"thread": 120, "process": 900})
+        self.assertEqual((s.agents["qwen"].note_chars, s.agents["deepseek"].note_chars, rft_agents.NOTE_CHARS), (30000, 60000, 60000))
+        self.assertIsNone(s.agents["claude"].answer_chars)
         self.assertEqual(s.agents["other"].command()[2], "--read-only")
         self.assertEqual(rft_agents.LIMITS, {"thread": 120, "process": 600})
         # with the key not set, that one agent is out of reach and says why
@@ -56,7 +58,8 @@ class AgentsPage(unittest.TestCase):
             self.assertIn("was not seen here", self.page)
         # the page's words for the setup's buttons are the ones the page of the plugin draws
         dialog = (PLUGIN / "web" / "agents.js").read_text(encoding="utf-8")
-        for button in ("Set up an agent", "Agents…", "List its models", "Change", "Remove", "What it is", "Answers by", "Process with", "Seconds for a thread", "Seconds for Process"):
+        for button in ("Set up an agent", "Agents…", "List its models", "Change", "Remove", "What it is", "Answers by", "Process with", "Seconds for a thread", "Seconds for Process",
+                       "Characters of a note", "Characters of a tool's answer"):
             self.assertIn(button, self.page)
             self.assertIn(button, dialog)
         for where in ("runs on this machine", "runs here, sends text to its provider"):

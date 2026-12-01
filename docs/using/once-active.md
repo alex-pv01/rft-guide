@@ -74,7 +74,8 @@
 
     The tools answer whole: nothing is cut. A session can be given a limit on what one answer
     holds, in characters, through its environment (`RFT_ANSWER_CHARS=8000 claude`; at least
-    2,000). A long list then has its lines cut short, then its end, and a cut answer says what
+    2,000); a Claude Code agent of yours is given the one its entry has (**Characters of a
+    tool's answer**, in [Agents](agents.md)). A long list then has its lines cut short, then its end, and a cut answer says what
     was left out and how to ask for it; `rft_artifact` has half as much again, gives a long page
     as its outline (its headings with their sizes) and names the results that do not fit, to ask
     for with `notes`. A [reading note](inbox.md) longer than the limit comes in parts, each

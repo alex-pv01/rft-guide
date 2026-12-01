@@ -56,6 +56,14 @@ file for you and leaving every other line of it as it is, your comments included
 - **Seconds for a thread** is how long the agent has to answer one; a harness also has
   **Seconds for Process**. Leave one empty for the default (120 and 600), or give up to 3600.
   The list above the form says a time that is not the default.
+- **Characters of a note**, for a model, is how much of a note a thread sends it, around the
+  quoted text. Empty: 60,000. A model with a small context needs less, since a prompt longer
+  than its context is cut where it runs, with no word to the page (Ollama's log says
+  `truncating input prompt`).
+- **Characters of a tool's answer**, for Claude Code, is the most one of rft's tools answers
+  it. A longer answer says what was left out and how to ask for it, and a reading note comes
+  in parts. Empty: no limit. Claude Code has rft's tools only when it may change the project.
+  Claude in the chat you type in has no limit.
 - **Remove** takes two presses. A removed agent is no longer anyone's default.
 - A harness of your own, by its commands, is not added from the page: write it in the file, as
   below. A wrong command there is what would break the lock, so it is yours to type.
@@ -74,6 +82,7 @@ process = "claude"         # who processes an inbox item
 kind = "model"
 url = "http://localhost:11434/v1"
 model = "qwen3:14b"
+note_chars = 30000         # how much of a note a thread sends it (empty: 60,000)
 
 [agents.deepseek]          # a model elsewhere: the key is NAMED, never written here
 kind = "model"
@@ -84,6 +93,7 @@ key = "DEEPSEEK_API_KEY"   # the environment variable that holds it
 [agents.claude]            # Claude Code, run once per task, locked: it reads files and the web
 kind = "claude-code"
 grant = "read"
+# answer_chars = 8000      # with grant = "change": the most one of rft's tools answers it (empty: no limit)
 
 [agents.other]             # any other harness, by its commands
 kind = "harness"
@@ -102,7 +112,8 @@ workstation. They take a model from nothing to its first answer on a thread.
 
 1. **Start Ollama with room for a note.** Ollama keeps 4096 tokens of a prompt unless told
    otherwise, and cuts a longer one without telling whoever asked. A thread's prompt holds the
-   note it is on (up to 60,000 characters of it), so give it more:
+   note it is on (up to 60,000 characters of it, or what **Characters of a note** says), so
+   give it more:
 
     ```sh
     OLLAMA_CONTEXT_LENGTH=16384 ollama serve
