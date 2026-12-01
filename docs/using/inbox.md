@@ -41,7 +41,8 @@ sign is lit once the note holds something of yours.
 saves its **impression** in the reading note (about one screen, always the same five parts: what
 it claims, how, the key results with their numbers and where they are, its bearing on notes of
 your tree, what it leaves open) and a **brief** of at most three lines on the item (what it
-claims, which notes it touches, the outcome it recommends), says the brief and stops. Until you
+claims, which notes it touches, the outcome it recommends and where its insights would go), says
+the brief and stops. Until you
 mark the item as read, Claude cannot open your part of the reading note: its impression is a
 second point of view, not an echo of yours, and a second Process rewrites it from the paper
 alone. The view shows the impression folded under your text.
@@ -51,19 +52,34 @@ alone. The view shows the impression folded under your text.
 **mark read** on the row (asked twice) is yours alone to set and to take off. It freezes the
 impression and starts the **discussion** in the chat: Claude opens your part for the first time,
 says where its reading and yours differ, and waits. The row's button reads **Discuss** from then
-on. You pick the **outcome**: a reference note, an entry in a literature note, a direction
-citing its reference, discard, or later. Claude writes what that needs, with your quotes word
-for word (the item is not closed while one is missing or changed) and your own lines rephrased
-only as you accept in the chat, and closes the item, which moves under `## Processed` with its
-date and what it became (`→ R15`); its reading note moves, as you left it, to `Reading
-notes/Processed/`. *Later* leaves the item in the inbox with its brief (shown at a tap on
-**briefed**), its reading note and its read mark.
+on. You pick the **outcome**: an entry in a literature note, a reference note of its own, a
+direction citing the note that holds it, discard, or later. Claude writes what that needs, with
+your quotes word for word (the item is not closed while one is missing or changed) and your own
+lines rephrased only as you accept in the chat, and closes the item, which moves under
+`## Processed` with its date and what it became (`→ R07 (literature entry)`); its reading note
+moves, as you left it, to `Reading notes/Processed/`. *Later* leaves the item in the inbox with
+its brief (shown at a tap on **briefed**), its reading note and its read mark.
+
+## A paper joins a note you have
+
+A note for every paper would bury the tree, so Claude recommends first a short **entry** in a
+literature note you already have: the paper's year, first author and title, its link, and at
+most four lines (what it claims and how, the key number and where it is, what it bears on), your
+quotes under it. When no literature note fits, it proposes a new one on the paper's topic,
+`Literature on <topic>`, that the next papers on it join. A reference note of the paper's own is
+there when you ask for one, for a paper an experiment starts from, say.
+
+Claude also lists the paper's **insights** that belong elsewhere in the tree, a definition for a
+theory note, a protocol for an experiment's method, each with its note and the line it would
+write, citing the note that holds the paper. Only those you accept are written, and a quote of
+yours may go with its insight there. The processed line names those notes too:
+`→ R07 (literature entry), also T01, E05`.
 
 ## Quotes you leave out
 
 If you decide in the discussion that a quote of yours does not belong in the tree, Claude cannot
-close the item, since a quote is missing from the note. The close it tried then waits for you:
-the item's page sign gets a dot, and its reading note shows the close (`→ R15`) above your
+close the item, since a quote is missing from the notes it names. The close it tried then waits
+for you: the item's page sign gets a dot, and its reading note shows the close (`→ R15`) above your
 text, with the quotes the note does not hold. **Close it** there closes the item as Claude
 would have, and the reading note, those quotes still in it, moves to `Reading notes/Processed/`.
 You never need to delete quotes from your reading to get past the check. If the close names a
