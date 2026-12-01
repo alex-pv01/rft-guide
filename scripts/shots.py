@@ -43,6 +43,12 @@ SHOTS = [
     ("split", [CLICK_NODE + "('D02')", CLICK_NODE_WITH + "('E07', 'ctrlKey')", "document.querySelector('#drawer-tabs .tab').click()",
                CLICK_NODE_WITH + "('T01', 'altKey')"],
      "!document.getElementById('side').hidden && document.querySelector('#side-note h1') && document.querySelector('#note h1')"),
+    # a section of E07 edited in place: its toolbar, its text, and the note picker a [[ opens
+    ("section", [CLICK_NODE + "('E07')", "document.querySelector('#note section.sec[data-sec=\"2\"] .sec-edit').click()",
+                 "(() => { const b = document.querySelector('#note .sec-text'); b.focus(); b.setSelectionRange(b.value.length, b.value.length);"
+                 " document.execCommand('insertText', false, ' See [[Rand') })()"],
+     # no drag of the tree here: a press outside the section closes it
+     "document.querySelector('#note .sec-editor') && document.querySelector('#note .link-pick .lp-item')"),
     ("filters", ["document.getElementById('filters-toggle').click()", TICK_TAG + "('augmentation')"],
      "!document.getElementById('filters').hidden && !document.getElementById('filter-status').hidden"),
     ("regions", ["document.getElementById('cmode').click()"], "/regions/.test(document.getElementById('cmode').title.split('(')[0])"),

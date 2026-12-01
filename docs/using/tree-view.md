@@ -67,11 +67,31 @@
   verification: pick it again within five seconds, and the note loses its stamp, is unlocked, and
   says so in its **History**. Verified itself is **Verify**'s. With no chat connected the menu is
   greyed out and says why.
-- **Edit** (the pencil in the drawer) changes the note's text: the markdown below the
-  frontmatter (parent and tags stay with Claude's tools, the status with its menu). **Save** or Ctrl/Cmd+S writes the file, **Cancel**
-  or Esc drops the changes. A note that changed meanwhile (Claude, another editor) is never
-  overwritten silently: you choose **Overwrite** or **Reload**. Leaving a note with unsaved
-  changes asks first.
+- **Editing in place.** A note is edited one `##` section at a time, where you read it:
+  double-click a section (on a phone, tap the pencil beside its heading; on a desk it shows when
+  you point at the section) and its markdown opens there, the rest of the note staying as it is.
+  It saves itself a moment after you stop typing (Ctrl/Cmd+S saves at once); **Esc** or a click
+  anywhere else closes it and draws the note again. A `## Heading` typed inside becomes a section
+  of its own. An empty section says so, to be double-clicked. The note's head (its title, parent
+  and status lines) and **Children in the tree** are the tree's: the status changes with its
+  menu, the title and the parent through Claude, and the list of children follows the tree. A verified note asks once
+  before you edit what it claims (an experiment's Result, a theory's Statement and Explanation, a
+  reference's Source and Key results, a direction's Idea), since a change there sends it to
+  review.
+
+    ![A section of E07 open in place, its toolbar above it and the note picker under it](../images/section.png)
+
+    - **The toolbar**: heading (`###`), bold, list, quote, a link to a note, and highlight
+      (`==…==`), each on the selection or the line. On a phone it sits above the keyboard.
+    - **`[[`** anywhere opens the note picker: type part of an id or a title, then ↑ ↓ and Enter
+      (or Tab, or a click) to write the link with the note's full name, as links are written in
+      the vault.
+    - **A write by Claude meanwhile** (or by another editor): when it changed another part of the
+      note, your section goes into the newer text without asking; when it changed this section
+      too, the section says so and you choose **See its version** or **Keep mine** (yours over that
+      section alone). Text that could not be saved is put back when you open the section again.
+    - A note whose sections the page cannot find (one with no `##` heading) keeps the pencil in
+      the drawer's head, which edits its whole text.
   Fold a branch with its **−** / **+** badge or a double-click; one button expands every
   branch while one is folded, and collapses them all otherwise.
 - **Add child** (a node with a **+**, in the drawer) adds a direction or an experiment under
@@ -79,8 +99,8 @@
   **Add** or Enter. The note is
   made as Claude's `rft_add_node` makes it (the next free id, the title cleaned, the template,
   the default status, linked under its parent, the index and canvas regenerated), by the plugin
-  in the session that ran `/rft`, so it costs no model turn and no tokens; it then opens in
-  **Edit**.
+  in the session that ran `/rft`, so it costs no model turn and no tokens; it then opens with
+  its first section ready to write.
 - **Change type** (a ring in a turning arrow, in the drawer) changes the type of a note made
   with the wrong one: choose the type, **Change**. The note gets the next free id of that type and moves to its folder; its text
   stays, the type's missing sections are added, and every link to it is renamed. Like
