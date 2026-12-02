@@ -46,7 +46,7 @@ Try these, in any order:
 
     ![The note E05 open beside the tree](../images/note.png)
 
-- **Filters** (top left) dims everything that does not match a tag, a type, a status or a date.
+- **Filters** (the funnel in the top bar) dims everything that does not match a tag, a type, a status or a date.
 
     ![The Filters panel with the tag augmentation ticked: six notes stay, the others are dimmed](../images/filters.png)
 

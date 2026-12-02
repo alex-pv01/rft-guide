@@ -201,11 +201,14 @@
 - **Tree**, **Concepts**, **Kanban** and **Calendar** at the top switch between the reasoning tree,
   the concept tree, the kanban and the calendar (below).
 - Hover a node to highlight its path to the root; **search** (Enter jumps to the next match).
-- **Filters** opens a side panel: topical tags (with counts, matching **any** or **all**), type,
+- **Filters** (a funnel) opens a side panel: topical tags (with counts, matching **any** or **all**), type,
   status (the same filter as clicking the legend), and a date range. Notes that do not match
   are dimmed, keeping the tree's shape, or hidden, keeping every ancestor of a match so the tree
   stays connected. The toolbar shows how many filters are on, with **Clear**.
-- **A−** / **A+** set the size of the labels and the note text.
+- **Text size** (**Aa**) opens **A−** / **A+**, which set the size of the labels and the note text.
+- On a desk the bar keeps one line: as the window narrows the note counts beside the title go
+  first, then the title and the search box narrow; below about 940 px the search box is a
+  magnifier that opens over the bar's end when you click it.
 - The sun / moon button switches between light and dark. Until it is used the view follows the
   system's theme; then it keeps the choice, for every project.
 - **The scratchpad** (the note icon at the bottom left, the legend's faint **?** beside it) holds

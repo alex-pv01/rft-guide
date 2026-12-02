@@ -37,7 +37,7 @@ The setup is one file, `~/.config/rft/agents.toml` (or the file `RFT_AGENTS` nam
 yours, not the project's: a vault holds no agent list and no key. It is read again whenever it
 changes, so nothing is restarted. You can fill it from the page or write it yourself.
 
-**From the page.** **Agents…** in the top bar opens the setup (on a phone it is in the menu
+**From the page.** **Agents…** (a robot's head) in the top bar opens the setup (on a phone it is in the menu
 behind ⋯). It is shown on the page opened with the address `/rft` printed, which carries the
 vault's key: a page without the key may not change the setup. The same way in stands where the
 picker stands, above the threads of a note that has an open one and above an inbox that has
