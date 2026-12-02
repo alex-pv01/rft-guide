@@ -24,8 +24,9 @@
 - The title is the project's name, or the root note's concept when it declares one.
 - **Several notes open.** A click on a node, a kanban card or a link in a note opens it in the
   drawer's current tab; **Ctrl**+click (⌘ on a Mac) or the middle button opens it in a new tab,
-  and **Alt**+click on the other side of a split drawer. The tabs sit along the drawer's top once
-  there are two: click one to show it, **×** or a middle click to close it. With two sides, the one
+  and **Alt**+click on the other side of a split drawer. The drawer's top band holds the note's
+  tools on the right and, once there are two, the tabs: it stays in view as the note scrolls, and
+  the tabs narrow as more open. Click a tab to show it, **×** or a middle click to close it. With two sides, the one
   you work in has the drawer's tools and shows its note in full; the other shows its note to
   read, and its links open there (Alt+click: in front). A click in it brings it to the front, the
   note that was there taking its place. Drag a tab out of its side, or Alt+click it, to move it to
@@ -44,7 +45,9 @@
 - On a phone one note fills the screen. Once two are open, the drawer's **Open notes** button
   counts them; tap it for the list, tap a note to show it or **×** to close it. Back closes the
   list, as it closes the note.
-- Click a node to read its note in a side drawer; links in the note jump to their node. The
+- Click a node to read its note in a side drawer; links in the note jump to their node. Above the
+  note: its concept path, its code folders by name (point at one for its path, click to copy it),
+  its line (type, status, date, tags), and one row for its priority, its dates and **Verify**. The
   arrow keys walk the tree from the note shown: ↑ to its parent, ↓ to a child (the one shown
   last, else the first; a folded note unfolds), ← → round its siblings (past the last, the first
   again). Once you click in the drawer they scroll the note instead, until you click the tree
@@ -92,8 +95,8 @@
       note, your section goes into the newer text without asking; when it changed this section
       too, the section says so and you choose **See its version** or **Keep mine** (yours over that
       section alone). Text that could not be saved is put back when you open the section again.
-    - A note whose sections the page cannot find (one with no `##` heading) keeps the pencil in
-      the drawer's head, which edits its whole text.
+    - A note whose sections the page cannot find (one with no `##` heading) keeps the pencil
+      among the drawer's tools, which edits its whole text.
 - **Renaming.** Click the note's title (on a phone, tap the pencil beside it; on a desk it shows
   when you point at the title): it opens in a box, the old title chosen. Type, then **Enter**;
   **Esc** leaves it as it was, and a click elsewhere renames it too, as Obsidian's title does. The
