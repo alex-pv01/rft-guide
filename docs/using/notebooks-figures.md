@@ -55,7 +55,7 @@ so you can run it and read the note side by side.
   itself, or once nobody has had it open for 4 hours (opening the pane again starts a new one).
   The page reaches the editor through the tree view's own port (under `/notebook/…`), so the one
   `ssh -L` forward above is enough on a remote machine. Opening one runs code, so it needs the page's key, as an edit does. ✕ closes the pane
-  and the note's notebook button opens it again; drag its right edge to resize it; ↗ opens it in a
+  and **Notebook** in the note's **⋯** menu opens it again; drag its right edge to resize it; ↗ opens it in a
   tab of its own. The editor is drawn in the view's colours and fonts and follows its light and
   dark (the theme's button loads it again, its kernel as it was; marimo says "Reconnected"); a
   stylesheet of the notebook's own (`css_file`) has the last word, and a figure with no

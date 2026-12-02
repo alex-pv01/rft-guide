@@ -24,8 +24,9 @@
 - The title is the project's name, or the root note's concept when it declares one.
 - **Several notes open.** A click on a node, a kanban card or a link in a note opens it in the
   drawer's current tab; **Ctrl**+click (⌘ on a Mac) or the middle button opens it in a new tab,
-  and **Alt**+click on the other side of a split drawer. The drawer's top band holds the note's
-  tools on the right and, once there are two, the tabs: it stays in view as the note scrolls. The
+  and **Alt**+click on the other side of a split drawer. The drawer's top band stays in view as
+  the note scrolls: on its right **⋯**, the note's tools as a menu, each by its name, and **✕**,
+  which closes the drawer; on its left the note's concept path, or the tabs once there are two. The
   tabs narrow as more open, down to each note's id (the mouse wheel scrolls them when even that
   does not fit). Click a tab to show it; its **×** shows when you point at it, and closes it, as
   does a middle click. With two sides, the one
@@ -34,17 +35,18 @@
   note that was there taking its place. Drag a tab out of its side, or Alt+click it, to move it to
   the other; while you drag it, a shaded frame shows where it will open. A side left with none
   goes. The drawer's left edge sets the width of both sides;
-  **Full width** (four outward corners) gives them the whole page, the tree hidden, and back. The
+  **Full width** (in **⋯**) gives them the whole page, the tree hidden, and back. The
   tabs and the split are kept when the page is reloaded; the drawer's ✕ shuts both and keeps the
   tabs, for the next note opened. A tab follows its note when its type (and id) or its title
   changes, and says so when the note is gone from the tree. A concept's artifact opens in a tab too.
 
     ![Two notes side by side in the drawer, D02 in front with its tabs, T01 to read](../images/split.png)
 
-- **New window** (a box with an arrow) opens the note in a window of its own: the drawer alone,
+- **New window** (in **⋯**) opens the note in a window of its own: the drawer alone,
   over the whole window, with its own tabs, editing as the page does and following the vault. Put
   it on another screen beside the tree.
-- On a phone one note fills the screen. Once two are open, the drawer's **Open notes** button
+- On a phone one note fills the screen, its tools a row of named buttons along its top (no
+  **⋯**). Once two are open, the drawer's **Open notes** button
   counts them; tap it for the list, tap a note to show it or **×** to close it. Back closes the
   list, as it closes the note.
 - Click a node to read its note in a side drawer; links in the note jump to their node. Above the
@@ -98,7 +100,7 @@
       too, the section says so and you choose **See its version** or **Keep mine** (yours over that
       section alone). Text that could not be saved is put back when you open the section again.
     - A note whose sections the page cannot find (one with no `##` heading) keeps the pencil
-      among the drawer's tools, which edits its whole text.
+      as **Edit** in **⋯**, which edits its whole text.
 - **Renaming.** Click the note's title (on a phone, tap the pencil beside it; on a desk it shows
   when you point at the title): it opens in a box, the old title chosen. Type, then **Enter**;
   **Esc** leaves it as it was, and a click elsewhere renames it too, as Obsidian's title does. The
@@ -118,14 +120,14 @@
   `obsidian://open?vault=…&file=…`. On a phone it opens Obsidian's vault of the same name.
 - Fold a branch with its **−** / **+** badge or a double-click; one button expands every
   branch while one is folded, and collapses them all otherwise.
-- **Add child** (a node with a **+**, in the drawer) adds a direction or an experiment under
+- **Add child** (**Add a child note** in **⋯**) adds a direction or an experiment under
   the note shown: choose the type (the other one than the note's comes first), type a title,
   **Add** or Enter. The note is
   made as Claude's `rft_add_node` makes it (the next free id, the title cleaned, the template,
   the default status, linked under its parent, the index and canvas regenerated), by the plugin
   in the session that ran `/rft`, so it costs no model turn and no tokens; it then opens with
   its first section ready to write.
-- **Change type** (a ring in a turning arrow, in the drawer) changes the type of a note made
+- **Change type** (in **⋯**) changes the type of a note made
   with the wrong one: choose the type, **Change**. The note gets the next free id of that type and moves to its folder; its text
   stays, the type's missing sections are added, and every link to it is renamed. Like
   **Add child**, the session that ran `/rft` does it with `rft_set_type`'s code, at no model turn.
@@ -135,7 +137,7 @@
   numbered in reading order and has a number in the drawer's right margin; hover either (or tap
   it) to read the footnote, links and LaTeX included. Select text and choose **Footnote** to add
   one: its mark goes after the selection, its text at the end of the note.
-- **The highlighter** (the marker left of **Add child**) is a mode of the drawer, like a pen:
+- **The highlighter** (**Highlighter** in **⋯**) is a mode of the drawer, like a pen:
   while it is on, the text you select is highlighted at once, `==like this==` in the note, as
   Obsidian writes it, so Obsidian shows it too; selecting inside or across a highlight, or
   clicking one, takes it out. A selection over several lines gets one highlight per line, and one
@@ -176,7 +178,7 @@
       suggestion can no longer be accepted. When the text is gone, the thread says so.
     - The threads live beside the notes, one file per note: `vault/.comments/<id>.json`, a dot
       folder Obsidian leaves alone. They follow a note whose type (and id) changes.
-- **Lock** (the padlock in the drawer) makes a note yours: `locked: true` in its frontmatter.
+- **Lock** (in **⋯**) makes a note yours: `locked: true` in its frontmatter.
   Claude then changes nothing in its text, only suggests changes, which you accept. The plugin
   refuses Claude's Edit and Write on a locked note, shell commands that write to it (a redirection,
   `tee`, `sed -i`, `perl -i`, `mv`, `cp`, `rm`, ...; a script run by an interpreter, when it names
@@ -189,7 +191,7 @@
   below it ask nothing and stay locked: they only get the tree's derived changes.
 - The drawer lists the references a note **builds on**, and on a reference the notes that
   **cite** it, each a link to its node; a reference whose paper was saved links its PDF.
-- **Move** (an arrow out of a node, in the drawer) moves the note shown, and every note below it, under another note:
+- **Move** (in **⋯**) moves the note shown, and every note below it, under another note:
   pick it from the list (or type its id), **Move** or Enter. As with **Add child**, the plugin
   makes the move with `rft_move_node`'s code. A moved note shows where it came from at the top
   of the drawer, and **Came from** draws a faint dashed link from its previous parent.
