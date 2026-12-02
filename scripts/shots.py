@@ -49,6 +49,12 @@ SHOTS = [
                  " document.execCommand('insertText', false, ' See [[Rand') })()"],
      # no drag of the tree here: a press outside the section closes it
      "document.querySelector('#note .sec-editor') && document.querySelector('#note .link-pick .lp-item')"),
+    # E05's title being renamed where it is, "Open in Obsidian" beside it once renamed
+    ("rename", [CLICK_NODE + "('E05')", "document.querySelector('#note h1 .title-edit').click()",
+                "(() => { const i = document.querySelector('#note h1 .title-input'); i.focus(); i.select();"
+                " document.execCommand('insertText', false, 'Mixup and CutMix at 1k images, five seeds') })()"],
+     # no drag of the tree here either: a press outside the title renames the note
+     "document.querySelector('#note h1 .title-input') && document.querySelector('#note h1 .title-input').value.endsWith('five seeds')"),
     ("filters", ["document.getElementById('filters-toggle').click()", TICK_TAG + "('augmentation')"],
      "!document.getElementById('filters').hidden && !document.getElementById('filter-status').hidden"),
     ("regions", ["document.getElementById('cmode').click()"], "/regions/.test(document.getElementById('cmode').title.split('(')[0])"),
@@ -71,6 +77,7 @@ def main():
 
     tmp = procs.folder("rft-guide-shots-")
     shutil.copytree(plugin / "examples" / "demo", tmp / "demo")
+    (tmp / "demo" / "vault" / ".obsidian").mkdir()  # an Obsidian vault, as the user's is: the note's "Open in Obsidian" shows
     server = procs.start(
         [sys.executable, str(plugin / "server" / "rft_server.py"), "--vault", str(tmp / "demo" / "vault"), "--web", str(plugin / "web"),
          "--port", "0", "--project", "small-data-regularisation", "--no-watch"],

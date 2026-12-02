@@ -32,8 +32,8 @@
   the other; a side left with none goes. The drawer's left edge sets the width of both sides;
   **Full width** (four outward corners) gives them the whole page, the tree hidden, and back. The
   tabs and the split are kept when the page is reloaded; the drawer's ✕ shuts both and keeps the
-  tabs, for the next note opened. A tab follows its note when its type (and id) changes, and says
-  so when the note is gone from the tree. A concept's artifact opens in a tab too.
+  tabs, for the next note opened. A tab follows its note when its type (and id) or its title
+  changes, and says so when the note is gone from the tree. A concept's artifact opens in a tab too.
 
     ![Two notes side by side in the drawer, D02 in front with its tabs, T01 to read](../images/split.png)
 
@@ -73,8 +73,9 @@
   It saves itself a moment after you stop typing (Ctrl/Cmd+S saves at once); **Esc** or a click
   anywhere else closes it and draws the note again. A `## Heading` typed inside becomes a section
   of its own. An empty section says so, to be double-clicked. The note's head (its title, parent
-  and status lines) and **Children in the tree** are the tree's: the status changes with its
-  menu, the title and the parent through Claude, and the list of children follows the tree. A verified note asks once
+  and status lines) and **Children in the tree** are the tree's: the title is renamed (below), the
+  status changes with its menu, the parent with **Move**, and the list of children follows the
+  tree. A verified note asks once
   before you edit what it claims (an experiment's Result, a theory's Statement and Explanation, a
   reference's Source and Key results, a direction's Idea), since a change there sends it to
   review.
@@ -92,7 +93,24 @@
       section alone). Text that could not be saved is put back when you open the section again.
     - A note whose sections the page cannot find (one with no `##` heading) keeps the pencil in
       the drawer's head, which edits its whole text.
-  Fold a branch with its **−** / **+** badge or a double-click; one button expands every
+- **Renaming.** Click the note's title (on a phone, tap the pencil beside it; on a desk it shows
+  when you point at the title): it opens in a box, the old title chosen. Type, then **Enter**;
+  **Esc** leaves it as it was, and a click elsewhere renames it too, as Obsidian's title does. The
+  session that ran `/rft` renames it, at no model turn: the file, the `# E07 · Title` heading, and
+  every link to the note in the vault (`[[E07 Title]]`, `[[E07 Title|alias]]`,
+  `[[E07 Title#Result]]`), then the index and the canvas; the id stays. A title that is empty, the
+  same, longer than 100 characters, starting or ending with a dot, or holding a character that
+  breaks links (`^ # | [ ] \ / : * " < > ?`) is refused with the reason, the box kept open to fix
+  it. A locked or verified note renames too, since its title is not its claim; a verified note
+  whose claim links to the renamed one keeps its verification. With no chat connected the title
+  is greyed out and says why.
+
+    ![E05's title open in its box, a new title typed](../images/rename.png)
+
+- **Open in Obsidian** (a diamond beside the title) opens the note in Obsidian, when the notes are
+  in an Obsidian vault (the folder holding `.obsidian/`, the vault's or one above it), as
+  `obsidian://open?vault=…&file=…`. On a phone it opens Obsidian's vault of the same name.
+- Fold a branch with its **−** / **+** badge or a double-click; one button expands every
   branch while one is folded, and collapses them all otherwise.
 - **Add child** (a node with a **+**, in the drawer) adds a direction or an experiment under
   the note shown: choose the type (the other one than the note's comes first), type a title,
