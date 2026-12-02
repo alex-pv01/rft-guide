@@ -206,6 +206,8 @@
   are dimmed, keeping the tree's shape, or hidden, keeping every ancestor of a match so the tree
   stays connected. The toolbar shows how many filters are on, with **Clear**.
 - **Text size** (**Aa**) opens **A−** / **A+**, which set the size of the labels and the note text.
+- The tree's own controls (layout, fit, fold, the concept overlay, Came from) are one group; on the
+  other pages their place stays empty, so the bar's other buttons do not move.
 - On a desk the bar keeps one line: as the window narrows the note counts beside the title go
   first, then the title and the search box narrow; below about 940 px the search box is a
   magnifier that opens over the bar's end when you click it.

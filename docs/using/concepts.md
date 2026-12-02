@@ -144,8 +144,8 @@ and the terminal serves it once the chat ends; a terminal that stops while a cha
 the address to that chat. A second terminal on the same tree says where the first serves it.
 
 On a **phone** (a screen up to 700 px wide; `web/phone.js`), the pages are tabs along the bottom,
-the bar is the search and **⋯** (layout, fit, fold, text size, the concept overlay, Came from,
-Filters, the theme), and a note, the filters, the scratchpad, the inbox, the queue and a notebook each take
+the bar is the search and **⋯** (layout, fit, fold, the concept overlay, Came from, text size,
+Filters, Agents, the theme), and a note, the filters, the scratchpad, the inbox, the queue and a notebook each take
 the whole page, the note's actions a row of named chips above it. The phone's **Back** closes
 what was opened last, and in a note reached by a link shows the note it was in. The kanban
 shows a column at a time, swiped; the Manuscript and the Slides a pane at a time (the list, the
