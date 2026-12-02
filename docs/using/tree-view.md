@@ -29,7 +29,8 @@
   you work in has the drawer's tools and shows its note in full; the other shows its note to
   read, and its links open there (Alt+click: in front). A click in it brings it to the front, the
   note that was there taking its place. Drag a tab out of its side, or Alt+click it, to move it to
-  the other; a side left with none goes. The drawer's left edge sets the width of both sides;
+  the other; while you drag it, a shaded frame shows where it will open. A side left with none
+  goes. The drawer's left edge sets the width of both sides;
   **Full width** (four outward corners) gives them the whole page, the tree hidden, and back. The
   tabs and the split are kept when the page is reloaded; the drawer's ✕ shuts both and keeps the
   tabs, for the next note opened. A tab follows its note when its type (and id) or its title
