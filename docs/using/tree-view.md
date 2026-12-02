@@ -25,8 +25,10 @@
 - **Several notes open.** A click on a node, a kanban card or a link in a note opens it in the
   drawer's current tab; **Ctrl**+click (⌘ on a Mac) or the middle button opens it in a new tab,
   and **Alt**+click on the other side of a split drawer. The drawer's top band holds the note's
-  tools on the right and, once there are two, the tabs: it stays in view as the note scrolls, and
-  the tabs narrow as more open. Click a tab to show it, **×** or a middle click to close it. With two sides, the one
+  tools on the right and, once there are two, the tabs: it stays in view as the note scrolls. The
+  tabs narrow as more open, down to each note's id (the mouse wheel scrolls them when even that
+  does not fit). Click a tab to show it; its **×** shows when you point at it, and closes it, as
+  does a middle click. With two sides, the one
   you work in has the drawer's tools and shows its note in full; the other shows its note to
   read, and its links open there (Alt+click: in front). A click in it brings it to the front, the
   note that was there taking its place. Drag a tab out of its side, or Alt+click it, to move it to
