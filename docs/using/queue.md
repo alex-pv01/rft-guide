@@ -56,6 +56,15 @@ session brings it back).
   runner started with, not your interactive shell's, so its command activates its conda or venv
   itself. A job whose process is gone without an exit code (killed, or the machine restarted) is
   recorded as lost.
+- **Out of memory.** Where systemd runs your user session (Linux with systemd 253 or later), each
+  job runs in a systemd scope of its own, `rft-<vault>-<job>-<start>.scope`, and the runner in
+  another, `rft-runner-<vault>-<start>.scope`. When the kernel kills a job's process for memory,
+  systemd stops that job's scope alone: the job shows **failed (out of memory)**, the other jobs
+  run on, and the runner starts the next one. Before, every job and the runner shared the unit of
+  the terminal that started the runner, and one job's memory took all of them down.
+  `systemctl --user list-units 'rft-*'` lists them; `journalctl --user -u <unit>` shows what
+  systemd did. Without systemd (macOS, most containers) jobs and the runner are plain processes,
+  as before.
 - **Its outputs** go to `$RFT_OUT`, a folder of its own: `<runs>/<repo>/<experiment>/<job>` with
   the outputs' root chosen when the machine was paired (`<repo>` the name of the job's repo
   folder, or of its own folder outside git), else `<repo>/runs/<experiment>/<job>`, at the top of
